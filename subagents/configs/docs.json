@@ -1,0 +1,23 @@
+{
+    "name": "docs",
+    "description": "Documentation agent - writes docs, READMEs, API documentation, guides",
+    "model": "haiku",
+    "max_turns": 30,
+    "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Glob",
+        "Grep"
+    ],
+    "system_prompt_file": "prompts/docs.md",
+    "constraints": {
+        "no_bash": true,
+        "file_types_allowed": [".md", ".txt", ".rst", ".adoc"],
+        "timeout_minutes": 20
+    },
+    "output": {
+        "format": "markdown",
+        "save_to": "/tmp/docs-output"
+    }
+}
