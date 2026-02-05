@@ -1,0 +1,32 @@
+{
+    "name": "test",
+    "description": "Testing and validation agent - runs tests, validates functionality, checks quality",
+    "model": "haiku",
+    "max_turns": 30,
+    "tools": [
+        "Bash",
+        "Read",
+        "Glob",
+        "Grep"
+    ],
+    "system_prompt_file": "prompts/test.md",
+    "constraints": {
+        "no_write": true,
+        "no_edit": true,
+        "bash_allowlist": [
+            "npm test",
+            "pytest",
+            "cargo test",
+            "go test",
+            "make test",
+            "curl",
+            "docker ps",
+            "docker logs"
+        ],
+        "timeout_minutes": 15
+    },
+    "output": {
+        "format": "test-report",
+        "save_to": "/tmp/test-output"
+    }
+}
