@@ -1,0 +1,23 @@
+{
+    "name": "code",
+    "description": "Code writing and editing agent - implements features, fixes bugs, refactors",
+    "model": "sonnet",
+    "max_turns": 50,
+    "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Glob",
+        "Grep"
+    ],
+    "system_prompt_file": "prompts/code.md",
+    "constraints": {
+        "no_bash": false,
+        "bash_allowlist": ["npm test", "pytest", "cargo test", "make"],
+        "timeout_minutes": 30
+    },
+    "output": {
+        "format": "code",
+        "track_changes": true
+    }
+}
