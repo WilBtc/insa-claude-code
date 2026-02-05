@@ -1,0 +1,24 @@
+{
+    "name": "research",
+    "description": "Research and information gathering agent - searches web, reads docs, gathers context",
+    "model": "haiku",
+    "max_turns": 25,
+    "tools": [
+        "WebSearch",
+        "WebFetch",
+        "Read",
+        "Glob",
+        "Grep"
+    ],
+    "system_prompt_file": "prompts/research.md",
+    "constraints": {
+        "no_write": true,
+        "no_edit": true,
+        "no_bash": true,
+        "timeout_minutes": 15
+    },
+    "output": {
+        "format": "markdown",
+        "save_to": "/tmp/research-output"
+    }
+}
