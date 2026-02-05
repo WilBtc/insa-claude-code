@@ -1,0 +1,292 @@
+{
+  "dashboard": {
+    "title": "MCP Skills Performance Dashboard",
+    "tags": ["mcp", "skills", "claude-code"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Context Reduction Overview",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "avg(mcp_skill_context_reduction_percent)",
+            "legendFormat": "Avg Reduction"
+          }
+        ],
+        "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0},
+        "options": {
+          "colorMode": "value",
+          "graphMode": "area",
+          "orientation": "auto",
+          "textMode": "auto",
+          "unit": "percent"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"color": "red", "value": 0},
+                {"color": "yellow", "value": 70},
+                {"color": "green", "value": 90}
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": 2,
+        "title": "Total Context Saved",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "mcp_total_context_saved_tokens",
+            "legendFormat": "Tokens Saved"
+          }
+        ],
+        "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0},
+        "options": {
+          "colorMode": "value",
+          "graphMode": "area",
+          "unit": "short"
+        }
+      },
+      {
+        "id": 3,
+        "title": "Cache Hit Rate",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "avg(mcp_skill_cache_hit_rate_percent)",
+            "legendFormat": "Hit Rate"
+          }
+        ],
+        "gridPos": {"h": 4, "w": 6, "x": 12, "y": 0},
+        "options": {
+          "colorMode": "value",
+          "graphMode": "area",
+          "unit": "percent"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"color": "red", "value": 0},
+                {"color": "yellow", "value": 50},
+                {"color": "green", "value": 80}
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": 4,
+        "title": "Context Budget",
+        "type": "gauge",
+        "targets": [
+          {
+            "expr": "mcp_context_budget_used_tokens",
+            "legendFormat": "Used"
+          }
+        ],
+        "gridPos": {"h": 4, "w": 6, "x": 18, "y": 0},
+        "options": {
+          "showThresholdLabels": true,
+          "showThresholdMarkers": true
+        },
+        "fieldConfig": {
+          "defaults": {
+            "max": 200000,
+            "min": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"color": "green", "value": 0},
+                {"color": "yellow", "value": 150000},
+                {"color": "red", "value": 180000}
+              ]
+            },
+            "unit": "short"
+          }
+        }
+      },
+      {
+        "id": 5,
+        "title": "Skill Performance (Context Reduction)",
+        "type": "bargauge",
+        "targets": [
+          {
+            "expr": "mcp_skill_context_reduction_percent",
+            "legendFormat": "{{skill}}"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4},
+        "options": {
+          "displayMode": "gradient",
+          "orientation": "horizontal",
+          "showUnfilled": true
+        },
+        "fieldConfig": {
+          "defaults": {
+            "max": 100,
+            "min": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"color": "red", "value": 0},
+                {"color": "yellow", "value": 80},
+                {"color": "green", "value": 90}
+              ]
+            },
+            "unit": "percent"
+          }
+        }
+      },
+      {
+        "id": 6,
+        "title": "Skill Call Volume",
+        "type": "timeseries",
+        "targets": [
+          {
+            "expr": "rate(mcp_skill_calls_total[5m])",
+            "legendFormat": "{{skill}}"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4},
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "drawStyle": "line",
+              "lineInterpolation": "smooth",
+              "fillOpacity": 10
+            }
+          }
+        }
+      },
+      {
+        "id": 7,
+        "title": "Cache Performance by Skill",
+        "type": "piechart",
+        "targets": [
+          {
+            "expr": "mcp_skill_cache_hit_rate_percent",
+            "legendFormat": "{{skill}}"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 8, "x": 0, "y": 12},
+        "options": {
+          "legend": {
+            "displayMode": "table",
+            "placement": "right",
+            "values": ["value", "percent"]
+          },
+          "pieType": "donut"
+        }
+      },
+      {
+        "id": 8,
+        "title": "Average Execution Time",
+        "type": "bargauge",
+        "targets": [
+          {
+            "expr": "mcp_skill_avg_execution_ms",
+            "legendFormat": "{{skill}}"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 8, "x": 8, "y": 12},
+        "options": {
+          "displayMode": "lcd",
+          "orientation": "horizontal"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"color": "green", "value": 0},
+                {"color": "yellow", "value": 100},
+                {"color": "red", "value": 500}
+              ]
+            },
+            "unit": "ms"
+          }
+        }
+      },
+      {
+        "id": 9,
+        "title": "Error Rate",
+        "type": "timeseries",
+        "targets": [
+          {
+            "expr": "rate(mcp_skill_errors_total[5m])",
+            "legendFormat": "{{skill}}"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 8, "x": 16, "y": 12},
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "drawStyle": "bars",
+              "fillOpacity": 100
+            },
+            "color": {
+              "mode": "palette-classic"
+            }
+          }
+        }
+      },
+      {
+        "id": 10,
+        "title": "Context Budget Timeline",
+        "type": "timeseries",
+        "targets": [
+          {
+            "expr": "mcp_context_budget_used_tokens",
+            "legendFormat": "Used"
+          },
+          {
+            "expr": "mcp_context_budget_remaining_tokens",
+            "legendFormat": "Remaining"
+          }
+        ],
+        "gridPos": {"h": 6, "w": 24, "x": 0, "y": 20},
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "drawStyle": "line",
+              "lineInterpolation": "smooth",
+              "fillOpacity": 20,
+              "stacking": {
+                "mode": "normal"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "refresh": "10s",
+    "schemaVersion": 36,
+    "version": 1,
+    "uid": "mcp-skills-dashboard"
+  }
+}

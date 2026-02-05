@@ -1,0 +1,683 @@
+{
+  "dashboard": {
+    "title": "INSA Master Dashboard - Infrastructure Overview",
+    "uid": "insa-master-dashboard",
+    "tags": ["master", "overview", "infrastructure"],
+    "timezone": "browser",
+    "editable": true,
+    "graphTooltip": 1,
+    "refresh": "30s",
+    "time": {
+      "from": "now-6h",
+      "to": "now"
+    },
+    "panels": [
+      {
+        "id": 1,
+        "title": "Infrastructure Summary",
+        "type": "row",
+        "collapsed": false,
+        "gridPos": {"h": 1, "w": 24, "x": 0, "y": 0}
+      },
+      {
+        "id": 2,
+        "title": "Total Docker Containers",
+        "type": "stat",
+        "datasource": {"type": "prometheus", "uid": "df519k4obc8aod"},
+        "gridPos": {"h": 5, "w": 4, "x": 0, "y": 1},
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "thresholds"},
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"color": "red", "value": 0},
+                {"color": "yellow", "value": 10},
+                {"color": "green", "value": 20}
+              ]
+            },
+            "unit": "short"
+          }
+        },
+        "options": {
+          "reduceOptions": {"calcs": ["lastNotNull"], "values": false},
+          "text": {"titleSize": 12, "valueSize": 36},
+          "showThresholdLabels": false,
+          "showThresholdMarkers": true
+        },
+        "targets": [{
+          "expr": "count(container_last_seen{name!=\"\"})",
+          "refId": "A",
+          "legendFormat": "Containers"
+        }]
+      },
+      {
+        "id": 3,
+        "title": "Running Containers",
+        "type": "stat",
+        "datasource": {"type": "prometheus", "uid": "df519k4obc8aod"},
+        "gridPos": {"h": 5, "w": 4, "x": 4, "y": 1},
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "thresholds"},
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"color": "red", "value": 0},
+                {"color": "yellow", "value": 5},
+                {"color": "green", "value": 15}
+              ]
+            },
+            "unit": "short"
+          }
+        },
+        "options": {
+          "reduceOptions": {"calcs": ["lastNotNull"], "values": false},
+          "text": {"titleSize": 12, "valueSize": 36}
+        },
+        "targets": [{
+          "expr": "count(container_last_seen{name!=\"\"} > (time() - 60))",
+          "refId": "A",
+          "legendFormat": "Running"
+        }]
+      },
+      {
+        "id": 4,
+        "title": "System Uptime",
+        "type": "stat",
+        "datasource": {"type": "prometheus", "uid": "df519k4obc8aod"},
+        "gridPos": {"h": 5, "w": 4, "x": 8, "y": 1},
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "thresholds"},
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"color": "yellow", "value": 0},
+                {"color": "green", "value": 86400}
+              ]
+            },
+            "unit": "s"
+          }
+        },
+        "options": {
+          "reduceOptions": {"calcs": ["lastNotNull"], "values": false},
+          "text": {"titleSize": 12, "valueSize": 24}
+        },
+        "targets": [{
+          "expr": "node_time_seconds - node_boot_time_seconds",
+          "refId": "A",
+          "legendFormat": "Uptime"
+        }]
+      },
+      {
+        "id": 5,
+        "title": "CPU Cores Available",
+        "type": "stat",
+        "datasource": {"type": "prometheus", "uid": "df519k4obc8aod"},
+        "gridPos": {"h": 5, "w": 4, "x": 12, "y": 1},
+        "fieldConfig": {
+          "defaults": {
+            "color": {"fixedColor": "blue", "mode": "fixed"},
+            "unit": "short"
+          }
+        },
+        "options": {
+          "reduceOptions": {"calcs": ["lastNotNull"], "values": false},
+          "text": {"titleSize": 12, "valueSize": 36}
+        },
+        "targets": [{
+          "expr": "count(count by (cpu) (node_cpu_seconds_total{mode=\"idle\"}))",
+          "refId": "A",
+          "legendFormat": "Cores"
+        }]
+      },
+      {
+        "id": 6,
+        "title": "Total Memory (GB)",
+        "type": "stat",
+        "datasource": {"type": "prometheus", "uid": "df519k4obc8aod"},
+        "gridPos": {"h": 5, "w": 4, "x": 16, "y": 1},
+        "fieldConfig": {
+          "defaults": {
+            "color": {"fixedColor": "purple", "mode": "fixed"},
+            "unit": "decgbytes",
+            "decimals": 1
+          }
+        },
+        "options": {
+          "reduceOptions": {"calcs": ["lastNotNull"], "values": false},
+          "text": {"titleSize": 12, "valueSize": 30}
+        },
+        "targets": [{
+          "expr": "node_memory_MemTotal_bytes",
+          "refId": "A",
+          "legendFormat": "Total RAM"
+        }]
+      },
+      {
+        "id": 7,
+        "title": "Network Devices (VPN)",
+        "type": "stat",
+        "datasource": {"type": "prometheus", "uid": "df519k4obc8aod"},
+        "gridPos": {"h": 5, "w": 4, "x": 20, "y": 1},
+        "fieldConfig": {
+          "defaults": {
+            "color": {"fixedColor": "green", "mode": "fixed"},
+            "unit": "short"
+          }
+        },
+        "options": {
+          "reduceOptions": {"calcs": ["lastNotNull"], "values": false},
+          "text": {"titleSize": 12, "valueSize": 36}
+        },
+        "targets": [{
+          "expr": "count(node_network_up{device=~\"tailscale.*\"})",
+          "refId": "A",
+          "legendFormat": "Tailscale Devices"
+        }]
+      },
+      {
+        "id": 10,
+        "title": "Resource Utilization",
+        "type": "row",
+        "collapsed": false,
+        "gridPos": {"h": 1, "w": 24, "x": 0, "y": 6}
+      },
+      {
+        "id": 11,
+        "title": "Overall CPU Usage",
+        "type": "gauge",
+        "datasource": {"type": "prometheus", "uid": "df519k4obc8aod"},
+        "gridPos": {"h": 7, "w": 6, "x": 0, "y": 7},
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "thresholds"},
+            "max": 100,
+            "min": 0,
+            "thresholds": {
+              "mode": "percentage",
+              "steps": [
+                {"color": "green", "value": 0},
+                {"color": "yellow", "value": 60},
+                {"color": "orange", "value": 80},
+                {"color": "red", "value": 90}
+              ]
+            },
+            "unit": "percent"
+          }
+        },
+        "options": {
+          "showThresholdLabels": true,
+          "showThresholdMarkers": true
+        },
+        "targets": [{
+          "expr": "100 - (avg(irate(node_cpu_seconds_total{mode=\"idle\"}[5m])) * 100)",
+          "refId": "A",
+          "legendFormat": "CPU Usage %"
+        }]
+      },
+      {
+        "id": 12,
+        "title": "Memory Utilization",
+        "type": "gauge",
+        "datasource": {"type": "prometheus", "uid": "df519k4obc8aod"},
+        "gridPos": {"h": 7, "w": 6, "x": 6, "y": 7},
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "thresholds"},
+            "max": 100,
+            "min": 0,
+            "thresholds": {
+              "mode": "percentage",
+              "steps": [
+                {"color": "green", "value": 0},
+                {"color": "yellow", "value": 70},
+                {"color": "orange", "value": 85},
+                {"color": "red", "value": 95}
+              ]
+            },
+            "unit": "percent"
+          }
+        },
+        "options": {
+          "showThresholdLabels": true,
+          "showThresholdMarkers": true
+        },
+        "targets": [{
+          "expr": "(1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100",
+          "refId": "A",
+          "legendFormat": "Memory Used %"
+        }]
+      },
+      {
+        "id": 13,
+        "title": "Swap Usage",
+        "type": "gauge",
+        "datasource": {"type": "prometheus", "uid": "df519k4obc8aod"},
+        "gridPos": {"h": 7, "w": 6, "x": 12, "y": 7},
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "thresholds"},
+            "max": 100,
+            "min": 0,
+            "thresholds": {
+              "mode": "percentage",
+              "steps": [
+                {"color": "green", "value": 0},
+                {"color": "yellow", "value": 50},
+                {"color": "red", "value": 80}
+              ]
+            },
+            "unit": "percent"
+          }
+        },
+        "options": {
+          "showThresholdLabels": true,
+          "showThresholdMarkers": true
+        },
+        "targets": [{
+          "expr": "((node_memory_SwapTotal_bytes - node_memory_SwapFree_bytes) / node_memory_SwapTotal_bytes) * 100",
+          "refId": "A",
+          "legendFormat": "Swap Used %"
+        }]
+      },
+      {
+        "id": 14,
+        "title": "Root Filesystem Usage",
+        "type": "gauge",
+        "datasource": {"type": "prometheus", "uid": "df519k4obc8aod"},
+        "gridPos": {"h": 7, "w": 6, "x": 18, "y": 7},
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "thresholds"},
+            "max": 100,
+            "min": 0,
+            "thresholds": {
+              "mode": "percentage",
+              "steps": [
+                {"color": "green", "value": 0},
+                {"color": "yellow", "value": 70},
+                {"color": "orange", "value": 85},
+                {"color": "red", "value": 95}
+              ]
+            },
+            "unit": "percent"
+          }
+        },
+        "options": {
+          "showThresholdLabels": true,
+          "showThresholdMarkers": true
+        },
+        "targets": [{
+          "expr": "(node_filesystem_size_bytes{mountpoint=\"/\"} - node_filesystem_avail_bytes{mountpoint=\"/\"}) / node_filesystem_size_bytes{mountpoint=\"/\"} * 100",
+          "refId": "A",
+          "legendFormat": "Root Disk %"
+        }]
+      },
+      {
+        "id": 20,
+        "title": "Top Resource Consumers",
+        "type": "row",
+        "collapsed": false,
+        "gridPos": {"h": 1, "w": 24, "x": 0, "y": 14}
+      },
+      {
+        "id": 21,
+        "title": "Top 10 Containers by CPU",
+        "type": "timeseries",
+        "datasource": {"type": "prometheus", "uid": "df519k4obc8aod"},
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 15},
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "palette-classic"},
+            "custom": {
+              "fillOpacity": 15,
+              "lineWidth": 2,
+              "spanNulls": true
+            },
+            "unit": "percent"
+          }
+        },
+        "options": {
+          "legend": {
+            "displayMode": "table",
+            "placement": "right",
+            "calcs": ["mean", "max"],
+            "showLegend": true
+          },
+          "tooltip": {"mode": "multi", "sort": "desc"}
+        },
+        "targets": [{
+          "expr": "topk(10, rate(container_cpu_usage_seconds_total{name!=\"\"}[5m]) * 100)",
+          "refId": "A",
+          "legendFormat": "{{name}}"
+        }]
+      },
+      {
+        "id": 22,
+        "title": "Top 10 Containers by Memory",
+        "type": "timeseries",
+        "datasource": {"type": "prometheus", "uid": "df519k4obc8aod"},
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 15},
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "palette-classic"},
+            "custom": {
+              "fillOpacity": 15,
+              "lineWidth": 2,
+              "spanNulls": true
+            },
+            "unit": "decmbytes"
+          }
+        },
+        "options": {
+          "legend": {
+            "displayMode": "table",
+            "placement": "right",
+            "calcs": ["mean", "max"],
+            "showLegend": true
+          },
+          "tooltip": {"mode": "multi", "sort": "desc"}
+        },
+        "targets": [{
+          "expr": "topk(10, container_memory_usage_bytes{name!=\"\"} / 1024 / 1024)",
+          "refId": "A",
+          "legendFormat": "{{name}}"
+        }]
+      },
+      {
+        "id": 30,
+        "title": "System Performance Metrics",
+        "type": "row",
+        "collapsed": false,
+        "gridPos": {"h": 1, "w": 24, "x": 0, "y": 23}
+      },
+      {
+        "id": 31,
+        "title": "CPU Usage per Core",
+        "type": "timeseries",
+        "datasource": {"type": "prometheus", "uid": "df519k4obc8aod"},
+        "gridPos": {"h": 7, "w": 12, "x": 0, "y": 24},
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "palette-classic"},
+            "custom": {
+              "fillOpacity": 10,
+              "lineWidth": 1,
+              "spanNulls": true
+            },
+            "unit": "percent",
+            "max": 100,
+            "min": 0
+          }
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {"mode": "multi", "sort": "none"}
+        },
+        "targets": [{
+          "expr": "100 - (avg by (cpu) (irate(node_cpu_seconds_total{mode=\"idle\"}[5m])) * 100)",
+          "refId": "A",
+          "legendFormat": "Core {{cpu}}"
+        }]
+      },
+      {
+        "id": 32,
+        "title": "Memory Breakdown",
+        "type": "timeseries",
+        "datasource": {"type": "prometheus", "uid": "df519k4obc8aod"},
+        "gridPos": {"h": 7, "w": 12, "x": 12, "y": 24},
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "palette-classic"},
+            "custom": {
+              "fillOpacity": 20,
+              "lineWidth": 2,
+              "spanNulls": true,
+              "stacking": {"mode": "normal"}
+            },
+            "unit": "decgbytes"
+          }
+        },
+        "options": {
+          "legend": {
+            "displayMode": "table",
+            "placement": "right",
+            "calcs": ["mean", "lastNotNull"],
+            "showLegend": true
+          },
+          "tooltip": {"mode": "multi", "sort": "desc"}
+        },
+        "targets": [
+          {
+            "expr": "node_memory_MemTotal_bytes - node_memory_MemFree_bytes - node_memory_Buffers_bytes - node_memory_Cached_bytes",
+            "refId": "A",
+            "legendFormat": "Used"
+          },
+          {
+            "expr": "node_memory_Buffers_bytes + node_memory_Cached_bytes",
+            "refId": "B",
+            "legendFormat": "Cached"
+          },
+          {
+            "expr": "node_memory_MemFree_bytes",
+            "refId": "C",
+            "legendFormat": "Free"
+          }
+        ]
+      },
+      {
+        "id": 40,
+        "title": "Network & Disk I/O",
+        "type": "row",
+        "collapsed": false,
+        "gridPos": {"h": 1, "w": 24, "x": 0, "y": 31}
+      },
+      {
+        "id": 41,
+        "title": "Network Traffic (All Interfaces)",
+        "type": "timeseries",
+        "datasource": {"type": "prometheus", "uid": "df519k4obc8aod"},
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 32},
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "palette-classic"},
+            "custom": {
+              "fillOpacity": 10,
+              "lineWidth": 2,
+              "spanNulls": true
+            },
+            "unit": "Bps"
+          }
+        },
+        "options": {
+          "legend": {
+            "displayMode": "table",
+            "placement": "bottom",
+            "calcs": ["mean", "max"],
+            "showLegend": true
+          },
+          "tooltip": {"mode": "multi", "sort": "desc"}
+        },
+        "targets": [
+          {
+            "expr": "rate(node_network_receive_bytes_total{device!~\"lo|veth.*|docker.*|br-.*\"}[5m])",
+            "refId": "A",
+            "legendFormat": "{{device}} ⬇ RX"
+          },
+          {
+            "expr": "-rate(node_network_transmit_bytes_total{device!~\"lo|veth.*|docker.*|br-.*\"}[5m])",
+            "refId": "B",
+            "legendFormat": "{{device}} ⬆ TX"
+          }
+        ]
+      },
+      {
+        "id": 42,
+        "title": "Disk I/O Operations",
+        "type": "timeseries",
+        "datasource": {"type": "prometheus", "uid": "df519k4obc8aod"},
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 32},
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "palette-classic"},
+            "custom": {
+              "fillOpacity": 10,
+              "lineWidth": 2,
+              "spanNulls": true
+            },
+            "unit": "iops"
+          }
+        },
+        "options": {
+          "legend": {
+            "displayMode": "table",
+            "placement": "bottom",
+            "calcs": ["mean", "max"],
+            "showLegend": true
+          },
+          "tooltip": {"mode": "multi", "sort": "desc"}
+        },
+        "targets": [
+          {
+            "expr": "rate(node_disk_reads_completed_total[5m])",
+            "refId": "A",
+            "legendFormat": "{{device}} Reads"
+          },
+          {
+            "expr": "rate(node_disk_writes_completed_total[5m])",
+            "refId": "B",
+            "legendFormat": "{{device}} Writes"
+          }
+        ]
+      },
+      {
+        "id": 50,
+        "title": "System Health Indicators",
+        "type": "row",
+        "collapsed": false,
+        "gridPos": {"h": 1, "w": 24, "x": 0, "y": 40}
+      },
+      {
+        "id": 51,
+        "title": "System Load Average",
+        "type": "timeseries",
+        "datasource": {"type": "prometheus", "uid": "df519k4obc8aod"},
+        "gridPos": {"h": 6, "w": 8, "x": 0, "y": 41},
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "palette-classic"},
+            "custom": {
+              "fillOpacity": 10,
+              "lineWidth": 2,
+              "spanNulls": true
+            },
+            "unit": "short"
+          }
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {"mode": "multi", "sort": "none"}
+        },
+        "targets": [
+          {
+            "expr": "node_load1",
+            "refId": "A",
+            "legendFormat": "1 min avg"
+          },
+          {
+            "expr": "node_load5",
+            "refId": "B",
+            "legendFormat": "5 min avg"
+          },
+          {
+            "expr": "node_load15",
+            "refId": "C",
+            "legendFormat": "15 min avg"
+          }
+        ]
+      },
+      {
+        "id": 52,
+        "title": "Context Switches",
+        "type": "timeseries",
+        "datasource": {"type": "prometheus", "uid": "df519k4obc8aod"},
+        "gridPos": {"h": 6, "w": 8, "x": 8, "y": 41},
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "palette-classic"},
+            "custom": {
+              "fillOpacity": 10,
+              "lineWidth": 2,
+              "spanNulls": true
+            },
+            "unit": "ops"
+          }
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {"mode": "single"}
+        },
+        "targets": [{
+          "expr": "rate(node_context_switches_total[5m])",
+          "refId": "A",
+          "legendFormat": "Context Switches/sec"
+        }]
+      },
+      {
+        "id": 53,
+        "title": "Process Count",
+        "type": "timeseries",
+        "datasource": {"type": "prometheus", "uid": "df519k4obc8aod"},
+        "gridPos": {"h": 6, "w": 8, "x": 16, "y": 41},
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "palette-classic"},
+            "custom": {
+              "fillOpacity": 10,
+              "lineWidth": 2,
+              "spanNulls": true
+            },
+            "unit": "short"
+          }
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {"mode": "multi"}
+        },
+        "targets": [
+          {
+            "expr": "node_procs_running",
+            "refId": "A",
+            "legendFormat": "Running Processes"
+          },
+          {
+            "expr": "node_procs_blocked",
+            "refId": "B",
+            "legendFormat": "Blocked Processes"
+          }
+        ]
+      }
+    ],
+    "schemaVersion": 36,
+    "version": 0
+  },
+  "overwrite": true
+}

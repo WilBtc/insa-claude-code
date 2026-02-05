@@ -1,0 +1,39 @@
+# Sensitive files
+.env
+*.credentials
+**/credentials/
+**/.credentials.json
+
+# Cache and temp
+__pycache__/
+*.py[cod]
+node_modules/
+*.log
+*.tmp
+.cache/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Local overrides
+*.local.*
+!*.local.example
+
+# Session data
+session-env/
+shell-snapshots/
+file-history/
+todos/
+debug/

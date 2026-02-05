@@ -1,0 +1,10 @@
+{
+  "smtp_server": "localhost",
+  "smtp_port": 2525,
+  "use_tls": false,
+  "from_addr": "security-audit@insa-automation.com",
+  "default_to": "w.aroca@insa-automation.com",
+  "username": "",
+  "password": "",
+  "_note": "Stalwart Mail Server - Web UI at http://localhost:8110"
+}

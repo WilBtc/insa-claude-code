@@ -1,0 +1,23 @@
+{
+  "name": "tailscale-admin",
+  "version": "1.0.0",
+  "description": "Complete Tailscale VPN administration for INSA Automation",
+  "author": "INSA Automation Corp",
+  "capabilities": [
+    "device-management",
+    "acl-management",
+    "key-management",
+    "route-management",
+    "monitoring",
+    "client-deployment"
+  ],
+  "requires": {
+    "tailscale": ">=1.56.0",
+    "python": ">=3.10",
+    "sudo": true
+  },
+  "environment": {
+    "TAILSCALE_API_KEY": "${TAILSCALE_API_KEY}",
+    "TAILSCALE_TAILNET": "insaautomation.com"
+  }
+}

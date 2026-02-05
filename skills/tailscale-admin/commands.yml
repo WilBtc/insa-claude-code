@@ -1,0 +1,177 @@
+commands:
+  # Device Management
+  ts-devices:
+    description: "List all Tailscale devices"
+    script: "scripts/list-devices.py"
+    args:
+      filter: "optional tag filter"
+      format: "table|json|csv"
+    examples:
+      - "ts-devices"
+      - "ts-devices --filter tag:alkhorayef"
+      - "ts-devices --format json"
+
+  ts-advertise-route:
+    description: "Advertise subnet route from current device"
+    script: "scripts/advertise-route.sh"
+    args:
+      subnet: "CIDR subnet to advertise (e.g., 172.28.0.0/16)"
+      approve: "auto-approve route (requires admin)"
+    examples:
+      - "ts-advertise-route --subnet 172.28.0.0/16"
+      - "ts-advertise-route --subnet 10.0.0.0/8 --approve"
+
+  ts-approve-routes:
+    description: "Approve advertised routes for a device"
+    script: "scripts/approve-routes.py"
+    args:
+      device: "device hostname or ID"
+      routes: "comma-separated routes to approve"
+    examples:
+      - "ts-approve-routes --device iac1 --routes 172.28.0.0/16"
+
+  ts-ssh:
+    description: "SSH to device via Tailscale"
+    script: "scripts/tailscale-ssh.sh"
+    args:
+      device: "device hostname"
+      user: "SSH user (optional)"
+      command: "command to run (optional)"
+    examples:
+      - "ts-ssh --device alkhorayef-api"
+      - "ts-ssh --device iac1 --user wil"
+      - "ts-ssh --device iac1 --command 'docker ps'"
+
+  ts-serve:
+    description: "Configure Tailscale Serve/Funnel"
+    script: "scripts/configure-serve.sh"
+    args:
+      port: "local port to serve"
+      path: "URL path (e.g., /alkhorayef)"
+      funnel: "enable public Funnel access"
+      https: "use HTTPS (default: true)"
+    examples:
+      - "ts-serve --port 8200 --path /alkhorayef"
+      - "ts-serve --port 8200 --path /alkhorayef --funnel"
+
+  # ACL Management
+  ts-acl-get:
+    description: "Get current ACL configuration"
+    script: "scripts/get-acl.py"
+    args:
+      output: "output file path"
+    examples:
+      - "ts-acl-get"
+      - "ts-acl-get --output acl-backup.json"
+
+  ts-acl-update:
+    description: "Update ACL configuration"
+    script: "scripts/update-acl.py"
+    args:
+      file: "ACL JSON file"
+      dry-run: "preview changes without applying"
+      backup: "backup current ACL first"
+    examples:
+      - "ts-acl-update --file acl.json --dry-run"
+      - "ts-acl-update --file acl.json --backup"
+
+  ts-acl-validate:
+    description: "Validate ACL configuration"
+    script: "scripts/validate-acl.py"
+    args:
+      file: "ACL JSON file"
+    examples:
+      - "ts-acl-validate --file acl.json"
+
+  # Key Management
+  ts-key-create:
+    description: "Create authentication key"
+    script: "scripts/create-key.py"
+    args:
+      tags: "comma-separated tags (e.g., tag:alkhorayef)"
+      reusable: "allow multiple uses"
+      ephemeral: "delete device when offline"
+      description: "key description"
+    examples:
+      - "ts-key-create --tags tag:alkhorayef --description 'Alkhorayef deployment'"
+      - "ts-key-create --tags tag:server --reusable"
+
+  ts-keys-list:
+    description: "List all authentication keys"
+    script: "scripts/list-keys.py"
+    examples:
+      - "ts-keys-list"
+
+  ts-key-delete:
+    description: "Delete authentication key"
+    script: "scripts/delete-key.py"
+    args:
+      key-id: "key ID to delete"
+    examples:
+      - "ts-key-delete --key-id k12345"
+
+  # Monitoring & Status
+  ts-status:
+    description: "Show Tailscale status and diagnostics"
+    script: "scripts/status.sh"
+    examples:
+      - "ts-status"
+
+  ts-ping:
+    description: "Ping device via Tailscale"
+    script: "scripts/tailscale-ping.sh"
+    args:
+      device: "device hostname or IP"
+      count: "number of pings"
+    examples:
+      - "ts-ping --device alkhorayef-nginx"
+      - "ts-ping --device 172.28.0.8 --count 5"
+
+  ts-logs:
+    description: "View Tailscale logs"
+    script: "scripts/view-logs.sh"
+    args:
+      follow: "follow log output"
+      lines: "number of lines to show"
+    examples:
+      - "ts-logs"
+      - "ts-logs --follow"
+      - "ts-logs --lines 100"
+
+  # Subnet Routing
+  ts-routes:
+    description: "Manage subnet routes"
+    script: "scripts/manage-routes.py"
+    args:
+      action: "list|advertise|approve|remove"
+      device: "device hostname (for approve/remove)"
+      subnet: "CIDR subnet (for advertise)"
+    examples:
+      - "ts-routes --action list"
+      - "ts-routes --action advertise --subnet 172.28.0.0/16"
+      - "ts-routes --action approve --device iac1 --subnet 172.28.0.0/16"
+
+  # Admin Tools
+  ts-admin-console:
+    description: "Open Tailscale admin console in browser"
+    script: "scripts/open-admin.sh"
+    examples:
+      - "ts-admin-console"
+
+  ts-whoami:
+    description: "Show current Tailscale identity"
+    script: "scripts/whoami.sh"
+    examples:
+      - "ts-whoami"
+
+  # Quick Actions
+  ts-quick-setup:
+    description: "Quick setup for new deployment"
+    script: "scripts/quick-setup.sh"
+    args:
+      subnet: "Docker network subnet"
+      hostname: "Tailscale hostname"
+      funnel: "enable Funnel for public access"
+    examples:
+      - "ts-quick-setup --subnet 172.28.0.0/16 --hostname alkhorayef-platform"
+      - "ts-quick-setup --subnet 172.28.0.0/16 --hostname alkhorayef --funnel"

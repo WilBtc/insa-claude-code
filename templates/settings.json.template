@@ -1,0 +1,77 @@
+{
+  "enabledPlugins": {
+    "frontend-design@claude-plugins-official": true,
+    "github@claude-plugins-official": true,
+    "context7@claude-plugins-official": true,
+    "feature-dev@claude-plugins-official": true,
+    "code-review@claude-plugins-official": true,
+    "serena@claude-plugins-official": true,
+    "commit-commands@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "security-guidance@claude-plugins-official": true,
+    "playwright@claude-plugins-official": true,
+    "pr-review-toolkit@claude-plugins-official": true,
+    "agent-sdk-dev@claude-plugins-official": true,
+    "figma@claude-plugins-official": true,
+    "pyright-lsp@claude-plugins-official": true,
+    "explanatory-output-style@claude-plugins-official": true,
+    "plugin-dev@claude-plugins-official": true,
+    "hookify@claude-plugins-official": true,
+    "linear@claude-plugins-official": true,
+    "greptile@claude-plugins-official": true,
+    "learning-output-style@claude-plugins-official": true,
+    "sentry@claude-plugins-official": true,
+    "gopls-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "ralph-loop@claude-plugins-official": true,
+    "code-simplifier@claude-plugins-official": true,
+    "huggingface-skills@claude-plugins-official": true,
+    "canvas@claude-canvas": true
+  },
+  "alwaysThinkingEnabled": true,
+  "mcpServers": {
+    "github": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "/home/wil/gh-mcp-server/index.js"
+      ],
+      "env": {}
+    }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/wil/.claude/hooks/pre-bash.sh \"$TOOL_INPUT\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/wil/.claude/hooks/post-edit.sh \"$TOOL_INPUT_FILE\""
+          },
+          {
+            "type": "command",
+            "command": "/home/wil/.claude/hooks/auto-commit.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "rustPlugins": {
+    "code-review": "/home/wil/.local/bin/oc-code-review",
+    "security-scan": "/home/wil/.local/bin/oc-security-scan",
+    "lsp-bridge": "/home/wil/.local/bin/oc-lsp-bridge",
+    "commit": "/home/wil/.local/bin/oc-commit",
+    "simplify": "/home/wil/.local/bin/oc-simplify"
+  }
+}

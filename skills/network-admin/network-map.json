@@ -1,0 +1,626 @@
+{
+  "scan_time": "2026-01-15T15:57:49.524619281Z",
+  "network": "192.168.0.0/24",
+  "scanner": "INSA net-scan v0.1.0",
+  "hosts": [
+    {
+      "ip": "192.168.0.1",
+      "hostname": null,
+      "status": "up",
+      "open_ports": [
+        {
+          "port": 53,
+          "protocol": "tcp",
+          "service": "dns",
+          "state": "open"
+        },
+        {
+          "port": 80,
+          "protocol": "tcp",
+          "service": "http",
+          "state": "open"
+        }
+      ],
+      "services": {
+        "80": "http",
+        "53": "dns"
+      },
+      "latency_ms": null,
+      "discovered_at": "2026-01-15T15:57:36.949375138Z"
+    },
+    {
+      "ip": "192.168.0.4",
+      "hostname": null,
+      "status": "up",
+      "open_ports": [
+        {
+          "port": 80,
+          "protocol": "tcp",
+          "service": "http",
+          "state": "open"
+        },
+        {
+          "port": 443,
+          "protocol": "tcp",
+          "service": "https",
+          "state": "open"
+        }
+      ],
+      "services": {
+        "443": "https",
+        "80": "http"
+      },
+      "latency_ms": null,
+      "discovered_at": "2026-01-15T15:57:36.953880741Z"
+    },
+    {
+      "ip": "192.168.0.10",
+      "hostname": null,
+      "status": "up",
+      "open_ports": [
+        {
+          "port": 22,
+          "protocol": "tcp",
+          "service": "ssh",
+          "state": "open"
+        },
+        {
+          "port": 53,
+          "protocol": "tcp",
+          "service": "dns",
+          "state": "open"
+        },
+        {
+          "port": 80,
+          "protocol": "tcp",
+          "service": "http",
+          "state": "open"
+        }
+      ],
+      "services": {
+        "22": "ssh",
+        "53": "dns",
+        "80": "http"
+      },
+      "latency_ms": null,
+      "discovered_at": "2026-01-15T15:57:36.957949652Z"
+    },
+    {
+      "ip": "192.168.0.19",
+      "hostname": null,
+      "status": "up",
+      "open_ports": [
+        {
+          "port": 80,
+          "protocol": "tcp",
+          "service": "http",
+          "state": "open"
+        }
+      ],
+      "services": {
+        "80": "http"
+      },
+      "latency_ms": null,
+      "discovered_at": "2026-01-15T15:57:36.963682639Z"
+    },
+    {
+      "ip": "192.168.0.68",
+      "hostname": null,
+      "status": "up",
+      "open_ports": [
+        {
+          "port": 23,
+          "protocol": "tcp",
+          "service": "telnet",
+          "state": "open"
+        },
+        {
+          "port": 80,
+          "protocol": "tcp",
+          "service": "http",
+          "state": "open"
+        }
+      ],
+      "services": {
+        "23": "telnet",
+        "80": "http"
+      },
+      "latency_ms": null,
+      "discovered_at": "2026-01-15T15:57:36.967668395Z"
+    },
+    {
+      "ip": "192.168.0.100",
+      "hostname": null,
+      "status": "up",
+      "open_ports": [
+        {
+          "port": 22,
+          "protocol": "tcp",
+          "service": "ssh",
+          "state": "open"
+        },
+        {
+          "port": 25,
+          "protocol": "tcp",
+          "service": "smtp",
+          "state": "open"
+        },
+        {
+          "port": 80,
+          "protocol": "tcp",
+          "service": "http",
+          "state": "open"
+        },
+        {
+          "port": 443,
+          "protocol": "tcp",
+          "service": "https",
+          "state": "open"
+        },
+        {
+          "port": 8080,
+          "protocol": "tcp",
+          "service": "http-proxy",
+          "state": "open"
+        },
+        {
+          "port": 8443,
+          "protocol": "tcp",
+          "service": "https-alt",
+          "state": "open"
+        },
+        {
+          "port": 8888,
+          "protocol": "tcp",
+          "service": "http-alt",
+          "state": "open"
+        }
+      ],
+      "services": {
+        "25": "smtp",
+        "443": "https",
+        "8080": "http-proxy",
+        "8443": "https-alt",
+        "22": "ssh",
+        "8888": "http-alt",
+        "80": "http"
+      },
+      "latency_ms": null,
+      "discovered_at": "2026-01-15T15:57:36.972207919Z"
+    },
+    {
+      "ip": "192.168.0.98",
+      "hostname": null,
+      "status": "up",
+      "open_ports": [
+        {
+          "port": 443,
+          "protocol": "tcp",
+          "service": "https",
+          "state": "open"
+        }
+      ],
+      "services": {
+        "443": "https"
+      },
+      "latency_ms": null,
+      "discovered_at": "2026-01-15T15:57:37.917840788Z"
+    },
+    {
+      "ip": "192.168.0.3",
+      "hostname": null,
+      "status": "up",
+      "open_ports": [
+        {
+          "port": 22,
+          "protocol": "tcp",
+          "service": "ssh",
+          "state": "open"
+        },
+        {
+          "port": 53,
+          "protocol": "tcp",
+          "service": "dns",
+          "state": "open"
+        },
+        {
+          "port": 135,
+          "protocol": "tcp",
+          "service": "msrpc",
+          "state": "open"
+        },
+        {
+          "port": 139,
+          "protocol": "tcp",
+          "service": "netbios",
+          "state": "open"
+        },
+        {
+          "port": 445,
+          "protocol": "tcp",
+          "service": "smb",
+          "state": "open"
+        },
+        {
+          "port": 3389,
+          "protocol": "tcp",
+          "service": "rdp",
+          "state": "open"
+        }
+      ],
+      "services": {
+        "445": "smb",
+        "3389": "rdp",
+        "135": "msrpc",
+        "139": "netbios",
+        "22": "ssh",
+        "53": "dns"
+      },
+      "latency_ms": null,
+      "discovered_at": "2026-01-15T15:57:37.929747302Z"
+    },
+    {
+      "ip": "192.168.0.11",
+      "hostname": null,
+      "status": "up",
+      "open_ports": [
+        {
+          "port": 139,
+          "protocol": "tcp",
+          "service": "netbios",
+          "state": "open"
+        },
+        {
+          "port": 135,
+          "protocol": "tcp",
+          "service": "msrpc",
+          "state": "open"
+        },
+        {
+          "port": 445,
+          "protocol": "tcp",
+          "service": "smb",
+          "state": "open"
+        },
+        {
+          "port": 3389,
+          "protocol": "tcp",
+          "service": "rdp",
+          "state": "open"
+        }
+      ],
+      "services": {
+        "3389": "rdp",
+        "445": "smb",
+        "135": "msrpc",
+        "139": "netbios"
+      },
+      "latency_ms": null,
+      "discovered_at": "2026-01-15T15:57:38.436484975Z"
+    },
+    {
+      "ip": "192.168.0.21",
+      "hostname": null,
+      "status": "up",
+      "open_ports": [
+        {
+          "port": 135,
+          "protocol": "tcp",
+          "service": "msrpc",
+          "state": "open"
+        },
+        {
+          "port": 139,
+          "protocol": "tcp",
+          "service": "netbios",
+          "state": "open"
+        },
+        {
+          "port": 445,
+          "protocol": "tcp",
+          "service": "smb",
+          "state": "open"
+        }
+      ],
+      "services": {
+        "139": "netbios",
+        "445": "smb",
+        "135": "msrpc"
+      },
+      "latency_ms": null,
+      "discovered_at": "2026-01-15T15:57:38.444330926Z"
+    },
+    {
+      "ip": "192.168.0.55",
+      "hostname": null,
+      "status": "up",
+      "open_ports": [
+        {
+          "port": 135,
+          "protocol": "tcp",
+          "service": "msrpc",
+          "state": "open"
+        },
+        {
+          "port": 139,
+          "protocol": "tcp",
+          "service": "netbios",
+          "state": "open"
+        },
+        {
+          "port": 445,
+          "protocol": "tcp",
+          "service": "smb",
+          "state": "open"
+        }
+      ],
+      "services": {
+        "139": "netbios",
+        "445": "smb",
+        "135": "msrpc"
+      },
+      "latency_ms": null,
+      "discovered_at": "2026-01-15T15:57:38.449492659Z"
+    },
+    {
+      "ip": "192.168.0.141",
+      "hostname": null,
+      "status": "up",
+      "open_ports": [
+        {
+          "port": 22,
+          "protocol": "tcp",
+          "service": "ssh",
+          "state": "open"
+        },
+        {
+          "port": 80,
+          "protocol": "tcp",
+          "service": "http",
+          "state": "open"
+        },
+        {
+          "port": 8080,
+          "protocol": "tcp",
+          "service": "http-proxy",
+          "state": "open"
+        },
+        {
+          "port": 8443,
+          "protocol": "tcp",
+          "service": "https-alt",
+          "state": "open"
+        },
+        {
+          "port": 8888,
+          "protocol": "tcp",
+          "service": "http-alt",
+          "state": "open"
+        }
+      ],
+      "services": {
+        "8888": "http-alt",
+        "8080": "http-proxy",
+        "8443": "https-alt",
+        "80": "http",
+        "22": "ssh"
+      },
+      "latency_ms": null,
+      "discovered_at": "2026-01-15T15:57:39.446332278Z"
+    },
+    {
+      "ip": "192.168.0.152",
+      "hostname": null,
+      "status": "up",
+      "open_ports": [
+        {
+          "port": 22,
+          "protocol": "tcp",
+          "service": "ssh",
+          "state": "open"
+        },
+        {
+          "port": 80,
+          "protocol": "tcp",
+          "service": "http",
+          "state": "open"
+        },
+        {
+          "port": 443,
+          "protocol": "tcp",
+          "service": "https",
+          "state": "open"
+        }
+      ],
+      "services": {
+        "443": "https",
+        "80": "http",
+        "22": "ssh"
+      },
+      "latency_ms": null,
+      "discovered_at": "2026-01-15T15:57:39.452628082Z"
+    },
+    {
+      "ip": "192.168.0.160",
+      "hostname": null,
+      "status": "up",
+      "open_ports": [
+        {
+          "port": 135,
+          "protocol": "tcp",
+          "service": "msrpc",
+          "state": "open"
+        },
+        {
+          "port": 139,
+          "protocol": "tcp",
+          "service": "netbios",
+          "state": "open"
+        },
+        {
+          "port": 445,
+          "protocol": "tcp",
+          "service": "smb",
+          "state": "open"
+        },
+        {
+          "port": 3306,
+          "protocol": "tcp",
+          "service": "mysql",
+          "state": "open"
+        }
+      ],
+      "services": {
+        "3306": "mysql",
+        "445": "smb",
+        "139": "netbios",
+        "135": "msrpc"
+      },
+      "latency_ms": null,
+      "discovered_at": "2026-01-15T15:57:40.964182312Z"
+    },
+    {
+      "ip": "192.168.0.189",
+      "hostname": null,
+      "status": "up",
+      "open_ports": [
+        {
+          "port": 135,
+          "protocol": "tcp",
+          "service": "msrpc",
+          "state": "open"
+        },
+        {
+          "port": 139,
+          "protocol": "tcp",
+          "service": "netbios",
+          "state": "open"
+        },
+        {
+          "port": 445,
+          "protocol": "tcp",
+          "service": "smb",
+          "state": "open"
+        }
+      ],
+      "services": {
+        "139": "netbios",
+        "445": "smb",
+        "135": "msrpc"
+      },
+      "latency_ms": null,
+      "discovered_at": "2026-01-15T15:57:40.970406725Z"
+    },
+    {
+      "ip": "192.168.0.231",
+      "hostname": "host.docker.internal",
+      "status": "up",
+      "open_ports": [
+        {
+          "port": 22,
+          "protocol": "tcp",
+          "service": "ssh",
+          "state": "open"
+        },
+        {
+          "port": 25,
+          "protocol": "tcp",
+          "service": "smtp",
+          "state": "open"
+        },
+        {
+          "port": 80,
+          "protocol": "tcp",
+          "service": "http",
+          "state": "open"
+        },
+        {
+          "port": 443,
+          "protocol": "tcp",
+          "service": "https",
+          "state": "open"
+        },
+        {
+          "port": 8080,
+          "protocol": "tcp",
+          "service": "http-proxy",
+          "state": "open"
+        },
+        {
+          "port": 8443,
+          "protocol": "tcp",
+          "service": "https-alt",
+          "state": "open"
+        },
+        {
+          "port": 8888,
+          "protocol": "tcp",
+          "service": "http-alt",
+          "state": "open"
+        }
+      ],
+      "services": {
+        "8888": "http-alt",
+        "80": "http",
+        "22": "ssh",
+        "8080": "http-proxy",
+        "8443": "https-alt",
+        "443": "https",
+        "25": "smtp"
+      },
+      "latency_ms": null,
+      "discovered_at": "2026-01-15T15:57:41.942690482Z"
+    },
+    {
+      "ip": "192.168.0.234",
+      "hostname": null,
+      "status": "up",
+      "open_ports": [
+        {
+          "port": 21,
+          "protocol": "tcp",
+          "service": "ftp",
+          "state": "open"
+        },
+        {
+          "port": 23,
+          "protocol": "tcp",
+          "service": "telnet",
+          "state": "open"
+        },
+        {
+          "port": 80,
+          "protocol": "tcp",
+          "service": "http",
+          "state": "open"
+        },
+        {
+          "port": 443,
+          "protocol": "tcp",
+          "service": "https",
+          "state": "open"
+        },
+        {
+          "port": 8080,
+          "protocol": "tcp",
+          "service": "http-proxy",
+          "state": "open"
+        }
+      ],
+      "services": {
+        "23": "telnet",
+        "8080": "http-proxy",
+        "443": "https",
+        "21": "ftp",
+        "80": "http"
+      },
+      "latency_ms": null,
+      "discovered_at": "2026-01-15T15:57:41.949172225Z"
+    }
+  ],
+  "summary": {
+    "total_hosts": 17,
+    "hosts_up": 17,
+    "total_open_ports": 61
+  }
+}

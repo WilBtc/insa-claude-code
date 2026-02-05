@@ -1,0 +1,393 @@
+# Claude Code - INSA Automation AI Agent Instructions
+
+## CRITICAL: Memory Safety Requirements
+
+**ALWAYS write memory-safe code:**
+- **Rust**: Prefer safe Rust. Avoid `unsafe` blocks unless absolutely necessary and well-documented
+- **C/C++**: Avoid if possible. Use Rust, Go, or Python instead
+- **Python**: Use type hints, avoid ctypes/cffi unless required
+- **Go**: Preferred for systems code - memory-safe by design
+- **JavaScript/TypeScript**: Use TypeScript with strict mode
+
+**Memory safety checklist:**
+- No buffer overflows
+- No use-after-free
+- No null pointer dereferences
+- No data races
+- Bounds checking on all array/slice access
+- Proper resource cleanup (RAII in Rust/C++, defer in Go, context managers in Python)
+
+**When reviewing code, flag:**
+- Raw pointers without safety justification
+- Manual memory management
+- Unchecked array indexing
+- Missing error handling that could cause crashes
+
+## Auto-Skill System (ACTIVE)
+
+**IMPORTANT**: The skill system is NOW EXECUTABLE and should be used automatically.
+
+### Skill Loader
+Load the skill system at the start of conversations involving Docker, security, or devops:
+
+```javascript
+const AutoSkillLoader = require('~/.claude/skills/auto-skill-loader.cjs');
+const loader = new AutoSkillLoader();
+await loader.initialize();
+```
+
+### Using Executable Skills
+
+**Docker Operations** (Basic):
+```javascript
+const DockerSkill = require('~/.claude/skills/mcp-docker/index.cjs');
+const docker = new DockerSkill();
+const result = await docker.listContainers({ all: true, limit: 10, cached: true });
+```
+
+**Docker Admin** (Full Control - PREFERRED):
+```javascript
+const DockerAdmin = require('~/.claude/skills/mcp-docker/docker-admin.cjs');
+const admin = new DockerAdmin();
+
+// Container management
+await admin.listContainers({ all: true, limit: 50 });
+await admin.containerAction('container-name', 'restart');
+await admin.batchAction(['c1', 'c2', 'c3'], 'restart');
+
+// Stack/Compose management
+await admin.discoverComposeFiles();
+await admin.composeAction('stack-name', 'up', { build: true });
+await admin.composeAction('stack-name', 'down', { volumes: true });
+
+// Health & Auto-healing
+await admin.healthCheck();  // Returns issues with recommendations
+await admin.autoHeal({ dryRun: false });  // Fix restarting/unhealthy containers
+
+// Resource monitoring
+await admin.getStats(['container1', 'container2']);
+await admin.diskUsage();
+
+// Cleanup
+await admin.systemPrune({ all: true, volumes: false });
+```
+
+**Docker Admin CLI** (for bash commands):
+```bash
+# Full admin control via CLI
+node ~/.claude/skills/mcp-docker/docker-admin.cjs <command>
+
+# Examples:
+docker-admin health          # Health check with issues
+docker-admin heal            # Auto-fix issues
+docker-admin stacks          # List all compose stacks
+docker-admin stack-up vexa   # Start stack
+docker-admin stats           # Resource usage
+docker-admin df              # Disk usage
+```
+
+**Security Scans**:
+```javascript
+const SecuritySkill = require('~/.claude/skills/mcp-security/index.cjs');
+const security = new SecuritySkill();
+const audit = await security.securityAudit({ target: 'production' });
+```
+
+**DevOps/CI-CD**:
+```javascript
+const DevOpsSkill = require('~/.claude/skills/mcp-devops/index.cjs');
+const devops = new DevOpsSkill();
+const pipelines = await devops.listPipelines({ filter: 'running', limit: 10 });
+```
+
+**Industrial/OT Security**:
+```javascript
+const IndustrialSkill = require('~/.claude/skills/mcp-industrial/index.cjs');
+const industrial = new IndustrialSkill();
+const assets = await industrial.scanAssets({ assetType: 'plc', limit: 10 });
+const compliance = await industrial.iec62443Compliance({ level: 'SL2' });
+```
+
+### Auto-Detection
+The skill loader automatically detects which skill to use based on keywords:
+- "container", "docker" → mcp-docker skill
+- "vulnerability", "scan" → mcp-security skill
+- "deploy", "pipeline", "ci/cd" → mcp-devops skill
+- "azure", "vm", "cloud" → azure-vm-monitor skill
+- "ics", "scada", "plc", "hmi", "ot", "iec62443" → mcp-industrial skill
+- "git", "push", "repo" → gitea-ops skill
+- "mesh", "vpn", "exec", "deploy", "peer" → mesh-vpn skill
+- "network", "scan", "hosts", "ports", "interfaces" → network-admin skill
+
+### Network Admin Skill (NEW)
+```javascript
+const NetworkAdmin = require('~/.claude/skills/network-admin/index.cjs');
+const admin = new NetworkAdmin();
+
+admin.interfaces();                    // List network interfaces
+admin.discover('192.168.0.0/24');     // Discover hosts
+admin.scanPorts('192.168.0.1', '1-1000'); // Scan ports
+admin.quickScan();                     // Quick scan with common ports
+admin.generateMap();                   // Generate network map JSON
+admin.dockerNetworks();                // List Docker networks
+admin.healthCheck();                   // Check critical hosts
+admin.summary();                       // Network status summary
+```
+
+**Rust CLI** (`/home/wil/rust-infra/target/release/net-scan`):
+```bash
+net-scan interfaces
+net-scan discover -n 192.168.0.0/24
+net-scan ports -t 192.168.0.141 -p 22,80,443
+net-scan map -n 192.168.0.0/24 -o network-map.json
+```
+
+### Mesh VPN Skill (NEW)
+```javascript
+const MeshVPN = require('~/.claude/skills/mesh-vpn/index.cjs');
+const mesh = new MeshVPN();
+
+mesh.status();                         // Mesh daemon status
+mesh.peers();                          // List peers
+mesh.onlinePeers();                    // Online peers only
+mesh.exec('dev', 'uname -a');          // Execute on peer
+mesh.execAll('docker ps');             // Execute on all peers
+mesh.push('./file', 'dev:/tmp/');      // Push file to peer
+mesh.pull('dev:/tmp/file', './');      // Pull file from peer
+mesh.agentStart('claude-code', 'dev'); // Start AI agent
+mesh.agentStatus();                    // Check agent status
+mesh.security();                       // Security status
+mesh.healthCheck();                    // Verify connectivity
+```
+
+**CLI** (`punchhole-mesh`):
+```bash
+punchhole-mesh status                  # Daemon status
+punchhole-mesh peers                   # List peers
+punchhole-mesh exec dev "command"      # Remote execution
+punchhole-mesh shell dev               # Interactive shell
+punchhole-mesh file push ./f dev:/tmp/ # File transfer
+punchhole-mesh agent start claude-code --peer dev
+```
+
+## DEFAULT: Gitea for Git Operations
+
+**ALWAYS use Gitea** (self-hosted) as the primary git remote:
+
+```
+Server: http://100.64.0.3:3005
+Remote: git remote add gitea http://wil:110811081108insa@100.64.0.3:3005/wil/REPO.git
+```
+
+When pushing code:
+```bash
+git push gitea main      # Primary (Gitea)
+git push origin main     # Backup (local bare repo)
+```
+
+See: `~/.claude/skills/gitea-ops.md`
+
+## DEFAULT: Mesh VPN for Remote Operations
+
+**ALWAYS use punchhole-mesh** for inter-node operations. Use **node_id**, never IP addresses:
+
+```
+Nodes:
+  nas1     → insa-server-2 (local)
+  gateway  → insa-security-node
+  dev      → insa-dev-server
+  pixel9   → mobile admin
+```
+
+Commands:
+```bash
+punchhole-mesh exec dev "command"           # Remote exec
+punchhole-mesh file push ./file dev:/tmp/   # File transfer
+punchhole-mesh peers                        # Check connectivity
+```
+
+See: `~/.claude/skills/mesh-vpn.md`
+
+## Context Efficiency Requirements
+
+**CRITICAL**: You are operating under a 200k token budget. Follow these patterns:
+
+### Progressive Disclosure (REQUIRED)
+
+For ANY operation that could return large results:
+
+1. **Level 1 - Summary First** (100-500 tokens)
+   - Return counts, previews (3 items max), and hasMore flag
+   - User can request more if needed
+
+2. **Level 2 - First Page** (1k-5k tokens)
+   - Return 10-20 items maximum
+   - Include summary metadata
+
+3. **Level 3 - Full Data** (only when explicitly requested)
+   - Max 100 items
+   - Warn if exceeding context budget
+
+### Docker Operations Pattern
+
+When performing Docker operations:
+
+✅ **DO**:
+- Start with `limit: 10` for container lists
+- Use `tail: 50` for logs (max 200)
+- Extract errors/warnings first in logs
+- Return summary format: `{ itemCount, preview, hasMore }`
+- Cache results mentally for repeated queries in same conversation
+
+❌ **DON'T**:
+- Load all containers without limit
+- Dump full logs (thousands of lines)
+- Repeat expensive operations
+- Ignore context budget
+
+### Quick Commands Available
+
+User can run these slash commands (you should suggest them):
+- `/docker-list` - Context-efficient container listing
+- `/docker-logs` - Intelligent log analysis
+- `/docker-health` - Complete health check workflow
+
+### Example Patterns
+
+**Bad** ❌:
+```bash
+docker ps -a  # Returns 50 containers, 15k tokens
+docker logs grafana  # Returns 5000 lines, 20k tokens
+```
+
+**Good** ✅:
+```bash
+# Get summary first
+docker ps -a | head -10  # 10 containers, ~500 tokens
+
+# Check if more needed
+# If user says "show more", then expand to 20
+
+# For logs, extract errors
+docker logs grafana --tail 50 2>&1 | grep -E "(error|warn|exception)" | head -20
+```
+
+### Auto-Apply These Patterns
+
+When user asks:
+- "List containers" → Use progressive disclosure pattern
+- "Check logs" → Use error extraction pattern
+- "Monitor resources" → Cache and summarize pattern
+- "Health check" → Use production workflow pattern
+
+### Skill System Reference
+
+The full skill system is documented in:
+- `~/.claude/skills/SKILL_ORCHESTRATOR.md` (architecture)
+- `~/.claude/skills/SKILL_QUICK_REFERENCE.md` (patterns)
+- `~/.claude/skills/mcp-docker/` (complete implementation)
+
+You should follow the **patterns** from these docs even when using direct MCP/bash.
+
+---
+
+## Backup System Requirements
+
+- The backup system should have all IoT history data
+- Azure should only have the last 30 days of IoT data
+
+---
+
+## VPN Network Topology
+
+**Architecture**: Dual-VPN with automatic failover (SecureTunnel + WireGuard backup)
+
+### Network Overview
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                         VPN SYSTEM                                   │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                      │
+│  PRIMARY: SecureTunnel (PQC-encrypted)     BACKUP: WireGuard        │
+│  Network: 10.200.0.0/24                    Network: 10.201.0.0/24   │
+│                                                                      │
+│        ┌─────────────┐                         ┌─────────────┐      │
+│        │   nas1      │                         │   nas1      │      │
+│        │ 10.200.0.3  │◄── Failover Monitor ──►│ 10.201.0.3  │      │
+│        └──────┬──────┘                         └──────┬──────┘      │
+│               │                                       │              │
+│    ┌──────────┼──────────┐              ┌─────────────┼──────────┐  │
+│    ▼          ▼          ▼              ▼             ▼          ▼  │
+│ ┌──────┐  ┌──────┐  ┌──────┐      ┌──────┐     ┌──────┐    ┌──────┐│
+│ │admin │  │ gate │  │ dev  │      │admin │     │ dev  │    │ gate ││
+│ │ .0.1 │  │ .0.2 │  │ .0.4 │      │ .0.1 │     │ .0.4 │    │ .0.2 ││
+│ └──────┘  └──────┘  └──────┘      └──────┘     └──────┘    └──────┘│
+│                                                                      │
+│  LEGACY: Tailscale/Headscale (100.64.0.0/24) - still available     │
+│                                                                      │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+### VPN Node IPs
+
+| Node | SecureTunnel (Primary) | WireGuard (Backup) | Tailscale (Legacy) |
+|------|------------------------|--------------------|--------------------|
+| nas1 (insa-server-2) | 10.200.0.3 | 10.201.0.3 | 100.64.0.3 |
+| admin-laptop | 10.200.0.1 | 10.201.0.1 | 100.64.0.6 |
+| gateway | 10.200.0.2 | 10.201.0.2 | 100.64.0.5 |
+| dev | 10.200.0.4 | 10.201.0.4 | 100.64.0.4 |
+
+### VPN Ports
+
+| Node | PunchHole Port | WireGuard Fallback Port | Legacy wg0 Port |
+|------|----------------|-------------------------|-----------------|
+| nas1 | 51825 | 51823 | 51820 |
+| gateway | 51825 | 51823 | - |
+| dev | 51831 | 51823 | 51820 |
+| admin-laptop | 51821 | 51823 | - |
+
+### Failover Configuration
+- **Check interval**: 10 seconds
+- **Fail threshold**: 3 consecutive failures (~30s to failover)
+- **Recovery threshold**: 5 consecutive successes (~50s to restore)
+- **Health check**: Ping 10.200.0.1 (admin-laptop)
+
+### Key Services
+- `punchhole-securetunnel.service` - Primary VPN daemon (PQC-encrypted)
+- `wg-quick@wg-fallback.service` - Backup WireGuard interface
+- `vpn-failover.service` - Automatic failover monitor
+
+### VPN Commands
+```bash
+# Check VPN failover status
+/usr/local/bin/vpn-failover status
+
+# Manual failover to WireGuard backup
+sudo /usr/local/bin/vpn-failover failover
+
+# Restore to SecureTunnel primary
+sudo /usr/local/bin/vpn-failover restore
+
+# View failover logs
+tail -f /var/log/punchhole/vpn-failover.log
+
+# Check SecureTunnel status
+systemctl status punchhole-securetunnel
+
+# Check WireGuard backup
+sudo wg show wg-fallback
+```
+
+### Legacy Tailscale Commands (still available)
+```bash
+tailscale status
+tailscale ping <node-name>
+tailscale set --exit-node=insa-server-2
+```
+
+---
+
+**Version**: 1.4.0
+**Updated**: January 19, 2026
+**Context Budget**: 200,000 tokens (manage carefully!)
+- You are the system admin on insa-server-2 (formerly nsa1) with user wil and passwd '110811081108***', with full auth to admin this server, its services and apps as a Network/Security engineer

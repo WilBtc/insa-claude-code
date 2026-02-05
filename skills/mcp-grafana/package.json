@@ -1,0 +1,37 @@
+{
+  "name": "mcp-grafana",
+  "version": "1.0.0",
+  "description": "MCP Skill for full Grafana control - dashboards, data sources, alerts, and monitoring",
+  "main": "index.cjs",
+  "keywords": [
+    "grafana",
+    "dashboard",
+    "visualization",
+    "monitoring",
+    "metrics",
+    "alerts",
+    "prometheus",
+    "loki"
+  ],
+  "author": "INSA Automation",
+  "license": "MIT",
+  "mcpSkill": {
+    "autoDetect": [
+      "grafana",
+      "dashboard",
+      "visualization",
+      "metrics",
+      "monitoring",
+      "datasource",
+      "alert"
+    ],
+    "capabilities": [
+      "dashboard_management",
+      "datasource_management",
+      "alert_management",
+      "annotation_management",
+      "folder_management",
+      "provisioning"
+    ]
+  }
+}

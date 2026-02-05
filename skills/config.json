@@ -1,0 +1,305 @@
+{
+  "version": "1.0.0",
+  "enabled": true,
+  "autoLoad": [
+    "mcp-docker",
+    "mcp-vpn",
+    "azure-vm-monitor",
+    "bitrix24-calendar",
+    "tailscale-admin",
+    "github-ci-fixer",
+    "scientific-iot",
+    "fullstack-dev",
+    "security-engineer",
+    "industrial-engineer",
+    "crm-sales",
+    "cluster-vpn",
+    "database-admin",
+    "docker-admin",
+    "podman-admin",
+    "kubernetes-admin"
+  ],
+  "contextOptimization": {
+    "enabled": true,
+    "maxTokensPerResult": 5000,
+    "defaultLimit": 10,
+    "maxLimit": 100,
+    "cacheEnabled": true,
+    "cacheTTL": 300
+  },
+  "progressiveDisclosure": {
+    "enabled": true,
+    "summaryThreshold": 10,
+    "pageThreshold": 100
+  },
+  "metrics": {
+    "enabled": true,
+    "trackPerformance": true,
+    "trackContextUsage": true,
+    "logPath": ".claude/logs/skill-metrics.jsonl"
+  },
+  "skills": {
+    "mcp-vpn": {
+      "enabled": true,
+      "priority": 1,
+      "mcpServer": null,
+      "contextBudget": 5000,
+      "cacheDefault": true,
+      "description": "Unified VPN management - Headscale admin API + Tailscale client operations",
+      "capabilities": [
+        "headscale_nodes",
+        "headscale_users",
+        "headscale_preauth_keys",
+        "headscale_routes",
+        "tailscale_status",
+        "tailscale_ping",
+        "tailscale_exit_node",
+        "vpn_health_check",
+        "network_topology",
+        "node_registration"
+      ],
+      "apiEndpoint": "http://100.64.0.5:8080",
+      "nodes": {
+        "insa-server-1": "100.64.0.1",
+        "insa-server-2": "100.64.0.3",
+        "insa-dev-server": "100.64.0.4",
+        "insa-security-node": "100.64.0.5",
+        "insa-admin-laptop": "100.64.0.6",
+        "insa-workstation-1": "100.64.0.7",
+        "pixel-cc": "100.64.0.8"
+      }
+    },
+    "mcp-docker": {
+      "enabled": true,
+      "priority": 1,
+      "mcpServer": "docker-local",
+      "contextBudget": 5000,
+      "cacheDefault": true
+    },
+    "azure-vm-monitor": {
+      "enabled": true,
+      "priority": 2,
+      "mcpServer": "azure-vm-monitor",
+      "contextBudget": 5000,
+      "cacheDefault": true
+    },
+    "bitrix24-calendar": {
+      "enabled": true,
+      "priority": 3,
+      "mcpServer": "erpnext-crm",
+      "contextBudget": 3000,
+      "cacheDefault": true
+    },
+    "tailscale-admin": {
+      "enabled": true,
+      "priority": 4,
+      "mcpServer": "tailscale-devops",
+      "contextBudget": 3000,
+      "cacheDefault": true
+    },
+    "github-ci-fixer": {
+      "enabled": true,
+      "priority": 5,
+      "mcpServer": null,
+      "contextBudget": 5000,
+      "cacheDefault": false
+    },
+    "scientific-iot": {
+      "enabled": true,
+      "priority": 6,
+      "mcpServer": null,
+      "contextBudget": 8000,
+      "cacheDefault": true,
+      "description": "Scientific computing skills for IoT analytics - time series, survival analysis, signal processing, optimization",
+      "capabilities": [
+        "time_series_analysis",
+        "anomaly_detection",
+        "survival_analysis",
+        "rul_prediction",
+        "signal_processing",
+        "vibration_analysis",
+        "pump_optimization",
+        "shap_explainability"
+      ]
+    },
+    "fullstack-dev": {
+      "enabled": true,
+      "priority": 7,
+      "mcpServer": null,
+      "contextBudget": 6000,
+      "cacheDefault": true,
+      "description": "Full-stack web development - React, Vue, Go, Rust, FastAPI, Express, databases, Docker",
+      "capabilities": [
+        "react_components",
+        "react_hooks",
+        "vue_components",
+        "vue_composables",
+        "go_handlers_gin_fiber",
+        "go_models_gorm",
+        "rust_handlers_actix_axum",
+        "rust_models_sqlx",
+        "fastapi_routes",
+        "express_routes",
+        "prisma_models",
+        "docker_compose",
+        "code_analysis",
+        "api_docs"
+      ]
+    },
+    "security-engineer": {
+      "enabled": true,
+      "priority": 8,
+      "mcpServer": null,
+      "contextBudget": 6000,
+      "cacheDefault": true,
+      "description": "Security engineering - code audit, OWASP, compliance, threat modeling",
+      "capabilities": [
+        "code_audit",
+        "vulnerability_assessment",
+        "compliance_check",
+        "threat_modeling",
+        "security_headers",
+        "infrastructure_audit"
+      ]
+    },
+    "industrial-engineer": {
+      "enabled": true,
+      "priority": 9,
+      "mcpServer": null,
+      "contextBudget": 6000,
+      "cacheDefault": true,
+      "description": "Industrial engineering - IEC 62443, PLC/SCADA, process control, OT security",
+      "capabilities": [
+        "iec62443_compliance",
+        "zone_conduit_design",
+        "pid_tuning",
+        "oee_calculation",
+        "fmea_analysis",
+        "modbus_mapping",
+        "asset_inventory"
+      ]
+    },
+    "crm-sales": {
+      "enabled": true,
+      "priority": 10,
+      "mcpServer": null,
+      "contextBudget": 5000,
+      "cacheDefault": true,
+      "description": "CRM and sales management - lead scoring, pipeline analysis, automation",
+      "capabilities": [
+        "lead_scoring",
+        "pipeline_analysis",
+        "sales_velocity",
+        "customer_segmentation",
+        "workflow_automation",
+        "email_templates"
+      ]
+    },
+    "cluster-vpn": {
+      "enabled": true,
+      "priority": 11,
+      "mcpServer": null,
+      "contextBudget": 5000,
+      "cacheDefault": false,
+      "description": "Server cluster and Tailscale VPN management for INSA infrastructure",
+      "capabilities": [
+        "tailscale_status",
+        "server_ping",
+        "service_check",
+        "remote_exec",
+        "file_sync",
+        "database_ops",
+        "redis_ops",
+        "health_check"
+      ],
+      "servers": {
+        "nsa1": "100.64.238.91",
+        "iac1": "100.100.101.1"
+      }
+    },
+    "database-admin": {
+      "enabled": true,
+      "priority": 12,
+      "mcpServer": null,
+      "contextBudget": 6000,
+      "cacheDefault": true,
+      "description": "Database administration - PostgreSQL, MySQL, Redis, MongoDB, TimescaleDB",
+      "capabilities": [
+        "query_analysis",
+        "schema_generation",
+        "index_recommendations",
+        "health_checks",
+        "backup_scripts",
+        "migrations",
+        "pool_config",
+        "timescaledb_helpers",
+        "performance_tuning"
+      ],
+      "databases": [
+        "postgresql",
+        "mysql",
+        "redis",
+        "mongodb",
+        "timescaledb"
+      ]
+    },
+    "docker-admin": {
+      "enabled": true,
+      "priority": 13,
+      "mcpServer": null,
+      "contextBudget": 5000,
+      "cacheDefault": true,
+      "description": "Docker container management - lifecycle, images, compose, swarm, networking",
+      "capabilities": [
+        "container_lifecycle",
+        "image_management",
+        "docker_compose",
+        "docker_swarm",
+        "dockerfile_generation",
+        "volume_management",
+        "network_management",
+        "health_checks",
+        "log_analysis",
+        "resource_monitoring"
+      ]
+    },
+    "podman-admin": {
+      "enabled": true,
+      "priority": 14,
+      "mcpServer": null,
+      "contextBudget": 5000,
+      "cacheDefault": true,
+      "description": "Podman rootless containers - pods, systemd, buildah, skopeo, quadlet",
+      "capabilities": [
+        "rootless_containers",
+        "pod_management",
+        "systemd_integration",
+        "quadlet_generation",
+        "buildah_builds",
+        "skopeo_operations",
+        "kube_yaml_generation",
+        "docker_compatibility"
+      ]
+    },
+    "kubernetes-admin": {
+      "enabled": true,
+      "priority": 15,
+      "mcpServer": null,
+      "contextBudget": 6000,
+      "cacheDefault": true,
+      "description": "Kubernetes cluster management - workloads, networking, storage, helm, k3s",
+      "capabilities": [
+        "cluster_management",
+        "deployment_management",
+        "service_networking",
+        "ingress_configuration",
+        "storage_provisioning",
+        "configmaps_secrets",
+        "rbac_management",
+        "helm_operations",
+        "troubleshooting",
+        "yaml_generation"
+      ]
+    }
+  }
+}
