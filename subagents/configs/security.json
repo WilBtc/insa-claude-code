@@ -1,0 +1,27 @@
+{
+    "name": "security",
+    "description": "Security analysis agent - audits, compliance checks, vulnerability assessment",
+    "model": "sonnet",
+    "max_turns": 40,
+    "tools": [
+        "Bash",
+        "Read",
+        "Glob",
+        "Grep",
+        "WebSearch"
+    ],
+    "mcp_servers": [
+        "wazuh-admin",
+        "defectdojo-iec62443"
+    ],
+    "system_prompt_file": "prompts/security.md",
+    "constraints": {
+        "timeout_minutes": 25,
+        "no_write": true,
+        "audit_mode": true
+    },
+    "output": {
+        "format": "security-report",
+        "save_to": "/tmp/security-output"
+    }
+}
