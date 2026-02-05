@@ -1,0 +1,33 @@
+{
+    "name": "devops",
+    "description": "DevOps and infrastructure agent - Docker, deployments, CI/CD, system admin",
+    "model": "sonnet",
+    "max_turns": 40,
+    "tools": [
+        "Bash",
+        "Read",
+        "Write",
+        "Edit",
+        "Glob",
+        "Grep"
+    ],
+    "mcp_servers": [
+        "docker-admin",
+        "platform-admin",
+        "grafana-admin"
+    ],
+    "system_prompt_file": "prompts/devops.md",
+    "constraints": {
+        "timeout_minutes": 20,
+        "dangerous_commands_blocked": [
+            "rm -rf /",
+            "dd if=",
+            ":(){:|:&};:",
+            "mkfs"
+        ]
+    },
+    "output": {
+        "format": "log",
+        "save_to": "/tmp/devops-output"
+    }
+}
