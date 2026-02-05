@@ -166,6 +166,29 @@ if [ ! -f "$CLAUDE_DIR/CLAUDE.md" ] && [ -f "$REPO_DIR/templates/CLAUDE.md.templ
     log_success "CLAUDE.md installed"
 fi
 
+# Install subagents
+if [ -d "$REPO_DIR/subagents" ]; then
+    log_info "Installing subagent configurations..."
+    mkdir -p "$CLAUDE_DIR/subagents"
+    cp -r "$REPO_DIR/subagents/"* "$CLAUDE_DIR/subagents/" 2>/dev/null || true
+    chmod +x "$CLAUDE_DIR/subagents/scripts/"*.sh 2>/dev/null || true
+    log_success "Subagents installed"
+fi
+
+# Install Ralph Loop
+if [ -d "$REPO_DIR/ralph-loop" ]; then
+    log_info "Installing Ralph Loop..."
+    mkdir -p "$CLAUDE_DIR/ralph-loop"
+    cp -r "$REPO_DIR/ralph-loop/"* "$CLAUDE_DIR/ralph-loop/" 2>/dev/null || true
+    chmod +x "$CLAUDE_DIR/ralph-loop/scripts/"*.sh 2>/dev/null || true
+
+    # Copy template if no local config exists
+    if [ ! -f "$CLAUDE_DIR/ralph-loop.local.md" ] && [ -f "$REPO_DIR/ralph-loop/ralph-loop.template.md" ]; then
+        cp "$REPO_DIR/ralph-loop/ralph-loop.template.md" "$CLAUDE_DIR/ralph-loop.local.md"
+    fi
+    log_success "Ralph Loop installed"
+fi
+
 # Summary
 echo ""
 echo "╔══════════════════════════════════════════════════════════════╗"
